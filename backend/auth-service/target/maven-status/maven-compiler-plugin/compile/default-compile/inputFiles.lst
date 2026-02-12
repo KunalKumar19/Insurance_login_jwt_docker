@@ -1,0 +1,14 @@
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\security\JwtUtils.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\service\AuthService.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\dto\RegisterRequest.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\AuthServiceApplication.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\entity\User.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\dto\LoginRequest.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\exception\GlobalExceptionHandler.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\controller\AuthController.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\security\JwtAuthFilter.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\security\CustomUserDetailsService.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\entity\Role.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\config\SecurityConfig.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\dto\AuthResponse.java
+C:\Users\kumar\Downloads\Project Insurance\backend\auth-service\src\main\java\com\insurance\auth\repository\UserRepository.java
