@@ -16,53 +16,67 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class AuthService {
 
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
-    private final JwtUtils jwtUtils;
-    private final AuthenticationManager authenticationManager;
+        private final UserRepository userRepository;
+        private final PasswordEncoder passwordEncoder;
+        private final JwtUtils jwtUtils;
+        private final AuthenticationManager authenticationManager;
 
-    public AuthResponse register(RegisterRequest request) {
-        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
-            return AuthResponse.builder()
-                    .message("Email already registered")
-                    .build();
+        public AuthResponse register(RegisterRequest request) {
+                if (userRepository.findByEmail(request.getEmail()).isPresent()) {
+                        return AuthResponse.builder()
+                                        .message("Email already registered")
+                                        .build();
+                }
+
+                if (request.getRole() == com.insurance.auth.entity.Role.ADMIN) {
+                        return AuthResponse.builder()
+                                        .message("Direct admin registration not allowed")
+                                        .build();
+                }
+
+                User user = User.builder()
+                                .name(request.getName())
+                                .email(request.getEmail())
+                                .password(passwordEncoder.encode(request.getPassword()))
+                                .role(request.getRole())
+                                .build();
+
+                userRepository.save(user);
+
+                return AuthResponse.builder()
+                                .message("User registered successfully")
+                                .build();
         }
 
-        User user = User.builder()
-                .name(request.getName())
-                .email(request.getEmail())
-                .password(passwordEncoder.encode(request.getPassword()))
-                .role(request.getRole())
-                .build();
+        public AuthResponse login(LoginRequest request) {
+                authenticationManager.authenticate(
+                                new UsernamePasswordAuthenticationToken(
+                                                request.getEmail(),
+                                                request.getPassword()));
 
-        userRepository.save(user);
+                User user = userRepository.findByEmail(request.getEmail())
+                                .orElseThrow();
 
-        return AuthResponse.builder()
-                .message("User registered successfully")
-                .build();
-    }
+                java.util.Map<String, Object> claims = new java.util.HashMap<>();
+                claims.put("role", user.getRole().name());
+                claims.put("userId", user.getId());
 
-    public AuthResponse login(LoginRequest request) {
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        request.getEmail(),
-                        request.getPassword()));
+                String jwtToken = jwtUtils.generateToken(claims,
+                                org.springframework.security.core.userdetails.User.builder()
+                                                .username(user.getEmail())
+                                                .password(user.getPassword())
+                                                .authorities("ROLE_" + user.getRole().name())
+                                                .build());
 
-        User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow();
+                // Persist the token to the database
+                user.setLastToken(jwtToken);
+                userRepository.save(user);
 
-        var userDetails = new org.springframework.security.core.userdetails.User(
-                user.getEmail(),
-                user.getPassword(),
-                java.util.Collections.emptyList());
-
-        String jwtToken = jwtUtils.generateToken(userDetails);
-
-        return AuthResponse.builder()
-                .token(jwtToken)
-                .userId(user.getId())
-                .role(user.getRole())
-                .message("Login successful")
-                .build();
-    }
+                return AuthResponse.builder()
+                                .token(jwtToken)
+                                .userId(user.getId())
+                                .role(user.getRole())
+                                .message("Login successful")
+                                .build();
+        }
 }
